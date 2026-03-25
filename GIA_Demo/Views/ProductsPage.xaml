@@ -1,0 +1,87 @@
+﻿<Page x:Class="GIA_BU_Demo.Views.ProductsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Товары"
+      Background="#FFFFFF">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка с логотипом и пользователем -->
+        <Border Grid.Row="0" Background="#7FFF00" Padding="10">
+            <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <Image Source="/logo.png" Height="50" Margin="0,0,15,0"/>
+                    <TextBlock Text="Обувной магазин" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock Text="{Binding UserName}" VerticalAlignment="Center" Margin="0,0,15,0" FontSize="14"/>
+                    <Button Content="Выход" Background="#FF6B6B" Click="LogoutButton_Click" Padding="10,5"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Панель фильтрации (только для менеджера и админа) -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="10" >
+            <TextBox x:Name="SearchBox" Width="200" Margin="5" Padding="5" 
+                     TextChanged="SearchBox_TextChanged"/>
+            <ComboBox x:Name="CategoryFilter" Width="150" Margin="5" 
+                      DisplayMemberPath="Name" SelectedValuePath="Id"
+                      SelectionChanged="CategoryFilter_SelectionChanged"/>
+            <ComboBox x:Name="SortBox" Width="120" Margin="5" SelectionChanged="SortBox_SelectionChanged">
+                <ComboBoxItem Content="По количеству ↑"/>
+                <ComboBoxItem Content="По количеству ↓"/>
+            </ComboBox>
+        </StackPanel>
+
+        <!-- Таблица товаров -->
+        <DataGrid x:Name="ProductsGrid" 
+                  Grid.Row="2" 
+                  AutoGenerateColumns="False" 
+                  IsReadOnly="True"
+                  Margin="10"
+                  AlternatingRowBackground="#F5F5F5"
+                  MouseDoubleClick="ProductsGrid_MouseDoubleClick">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="180"/>
+                <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="120"/>
+                <DataGridTextColumn Header="Производитель" Binding="{Binding Manufacturer}" Width="120"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding FinalPrice, StringFormat=C}" Width="100"/>
+                <DataGridTextColumn Header="Скидка" Binding="{Binding Discount, StringFormat={}{0}%}" Width="70"/>
+                <DataGridTextColumn Header="В наличии" Binding="{Binding Quantity}" Width="80"/>
+                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="*"/>
+            </DataGrid.Columns>
+
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsHighlight}" Value="True">
+                            <Setter Property="Background" Value="#2E8B57"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsOutOfStock}" Value="True">
+                            <Setter Property="Background" Value="LightBlue"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+        </DataGrid>
+
+        <!-- Кнопки управления (только для админа) -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10"
+                   >
+            <Button Content="Добавить товар" Background="#00FA9A" Width="120" Height="35" 
+                    Margin="5" Click="AddButton_Click"/>
+            <Button Content="Редактировать" Background="#7FFF00" Width="120" Height="35" 
+                    Margin="5" Click="EditButton_Click"/>
+            <Button Content="Удалить" Background="#FF6B6B" Width="120" Height="35" 
+                    Margin="5" Click="DeleteButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>
